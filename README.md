@@ -44,6 +44,12 @@ The hand calculation was checked against a 3D finite element model, built in **O
 | 4.396 m (fineness 10) | 211.3 MPa | 211.3 MPa | < 0.1% |
 | 4.305 m (fineness 8) | 206.9 MPa | 207.0 MPa | ≈ 0.05% |
 
+![Von Mises stress along the top flange, root to tip (fineness 10)](images/Wing_Spar_Stress_Analysis_FEA-Static-fineness_10_NODE_DATA__Von%20Mises%20Stress__Plot-over-path%201.png)
+
+![Von Mises stress contour of the spar (fineness 10)](images/fea_stress_contour.png)
+
+Raw plot data: [CSV](images/Wing_Spar_Stress_Analysis_FEA-Static-fineness_10_NODE_DATA__Von%20Mises%20Stress__Plot-over-path%201.csv)
+
 - Stress along the top flange falls linearly from root to tip, as expected for a cantilever.
 - Both meshes agree with beam theory, so the result is mesh-converged.
 - Tip deflection ≈ 0.27 m, in line with FL³/(3EI) ≈ 0.274 m.
