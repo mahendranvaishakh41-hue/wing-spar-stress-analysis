@@ -26,6 +26,31 @@ Schrenk lift distribution → shear force → bending moment → spar root bendi
 | Total lift | 20,492 N | 20,503 N | 0.05% |
 | Root bending moment | 45,198 N·m | 45,311 N·m | 0.25% |
 
+## FEA validation (SimScale)
+
+The hand calculation was checked against a 3D finite element model, built in **Onshape** and solved in **SimScale** (linear static).
+
+| Item | Value |
+|---|---|
+| Geometry | Constant-section I-beam spar, 5.0 m half-span (Onshape) |
+| Section | Flanges 80 × 12 mm, web 4 × 176 mm, height 200 mm, I = 18.805 × 10⁶ mm⁴ |
+| Material | Al 2024-T3: E = 73.1 GPa, ν = 0.33 (linear elastic) |
+| Support | Root face fully fixed |
+| Load | Equivalent tip load 9,040 N, giving the same root bending moment as the Schrenk case (45,198 N·m) |
+| Mesh | Second-order tetrahedra, fineness 10 (23.1k cells) and fineness 8 (8.5k cells) |
+
+| Location (distance from tip) | Beam theory | FEA (von Mises) | Difference |
+|---|---|---|---|
+| 4.396 m (fineness 10) | 211.3 MPa | 211.3 MPa | < 0.1% |
+| 4.305 m (fineness 8) | 206.9 MPa | 207.0 MPa | ≈ 0.05% |
+
+- Stress along the top flange falls linearly from root to tip, as expected for a cantilever.
+- Both meshes agree with beam theory, so the result is mesh-converged.
+- Tip deflection ≈ 0.27 m, in line with FL³/(3EI) ≈ 0.274 m.
+- The peak at the fixed root face (273 MPa at fineness 8, 283 MPa at fineness 10) rises with mesh refinement: a local singularity from the fully fixed support, not a real stress. It is still below the 345 MPa yield.
+
+**Conclusion:** away from the root constraint, the FEA matches the Python beam-theory stress to within 0.1%, validating the hand-calculation method. Limitations: simplified constant-section spar, and the distributed lift is replaced by an equivalent tip load (root bending stress matched; shear and bending moment along the span differ).
+
 ## Inputs
 
 | Parameter | Value |
